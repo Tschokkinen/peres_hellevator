@@ -1,0 +1,37 @@
+NEXT:
+- Refactor
+- Black soul destination (mikä on oikea kohde?)
+- Shuffle lines
+- Switch first soul to end of the other line
+- Korvaa HellButton, jononimet yms. enumeilla
+
+Menu -> 
+	Button identifiers ->
+		Blue: Send to heaven
+		Red: Send to hell
+		??: Shuffle order ->
+			Shuffle randomly the order of lines
+		??: Change line ->
+			Mvove soul next in line to the end of the other line
+		??: Discard ->
+			NOT IN CURRENT EDITION
+			If used on soul not going back to earth, deduct points
+	Soul identifiers ->
+		Blue: Heaven
+		Red: Hell
+		Gray: Anything goes
+		Black: Try to guess right destination based on what soul says
+UI ->
+	Colour coded buttons
+	Peace & Quiet button clears the screen of souls
+	If too many souls already on screen, souls appear on the edge of the screen as if peeking.
+	If too many souls, game over.
+
+Souls ->
+	Random bubble appears on top of green soul ->
+		Ummm. Am I in right line?
+		I stole a car. So what?
+		I'm not supposed to be here.
+
+Testin ->
+	Unit tests for methods.
