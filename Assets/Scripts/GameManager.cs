@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject soulToUnknown;
     [SerializeField] private GameObject soulToAnywhere;
     [SerializeField] private GameObject overcrowdedGO;
+    [SerializeField] private GameOverTimer gameOverTimer;
     [SerializeField] private int currentHeavenPosInt; // Position for next soul in heaven line
     [SerializeField] private int currentHellPosInt; // Position for next soul in hell line
     [SerializeField] private TMP_Text pointsText; // Current points text
@@ -37,12 +38,13 @@ public class GameManager : MonoBehaviour
     {
         while (true)
         {
+            CheckOverCrowding();
             double rnd = UnityEngine.Random.Range(0.0f, 15.0f);
             if (!preventSpawn && !lineSwitchSpawnLock)
             {
                 Spawn(rnd);
             }
-            CheckOverCrowding();
+            // CheckOverCrowding();
             yield return new WaitForSeconds(instantiateInterval);
         }
     }
@@ -51,6 +53,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         overcrowdedGO.SetActive(false);
+        gameOver.SetActive(false);
         currentHeavenPosInt = 0;
         currentHellPosInt = 0;
         // Get move points for souls
@@ -69,13 +72,15 @@ public class GameManager : MonoBehaviour
         // Get hell and heaven game object
         hellTarget = GameObject.Find("HellTarget");
         heavenTarget = GameObject.Find("HeavenTarget");
-
+        gameOverTimer = GameObject.Find("GameOverTimer").GetComponent<GameOverTimer>();
         pointsText = GameObject.Find("/Canvas/Points").GetComponent<TMP_Text>();
 
         Soul.SoulDelivered += SoulDelivered; // Subscribe to soul delivered
         Controls.SwitchLine += SwitchLine;
         Controls.ShuffleLine += ShuffleLine;
         Controls.PeaceAndQuiet += PeaceAndQuiet;
+        GameOverTimer.GameOver += GameOver;
+        ButtonEvent.onClick += OnClickManager;
 
         StartCoroutine(SoulInstantiater());
     }
@@ -136,14 +141,14 @@ public class GameManager : MonoBehaviour
     private void CheckOverCrowding()
     {
         bool overCrowded = currentHeavenPosInt == 4 && currentHellPosInt == 4;
+        // UnityEngine.Debug.Log("OverCroded bool: " + overCrowded);
         if (overCrowded)
         {
             preventSpawn = true;
             overcrowdedGO.SetActive(true);
-            UnityEngine.Debug.Log("OVERCRODED: TRIGGER CHAOS");
+            // UnityEngine.Debug.Log("OVERCRODED: TRIGGER CHAOS");
 
             // Use event to trigger timer
-            GameOverTimer gameOverTimer = GameObject.Find("GameOverTimer").GetComponent<GameOverTimer>();
             gameOverTimer.StartTimer();
         }
         else
@@ -152,16 +157,24 @@ public class GameManager : MonoBehaviour
             overcrowdedGO.SetActive(false);
 
             // Use event to stop timer
-            GameOverTimer gameOverTimer = GameObject.Find("GameOverTimer").GetComponent<GameOverTimer>();
             gameOverTimer.StopTimer();
         }
     }
 
-    // REPLACE GAME OVER TIMER FIND WITH THIS
-    // private void TimerStatus(object sender, bool timerReachedZero)
-    // {
-    //     gameOver.SetActive(true);
-    // }
+    private void GameOver(object sender, EventArgs e)
+    {
+        Time.timeScale = 0;
+        gameOver.SetActive(true);
+    }
+
+    private void OnClickManager(object sender, GameObject buttonName)
+    {
+        if (buttonName.name == "RestartButton")
+        {
+            Scene scene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(scene.name);
+        }
+    }
 
     // Give an instantiated soul a point in line.
     public Vector3 SetPos(in int assignedPos, in Line line)
@@ -416,5 +429,6 @@ public class GameManager : MonoBehaviour
         Controls.SwitchLine -= SwitchLine;
         Controls.ShuffleLine -= ShuffleLine;
         Controls.PeaceAndQuiet -= PeaceAndQuiet;
+        GameOverTimer.GameOver -= GameOver;
     }
 }
