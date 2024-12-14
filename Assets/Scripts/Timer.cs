@@ -27,7 +27,7 @@ public class Timer : MonoBehaviour
     {
         while (!stopTimer)
         {
-            timerText.text = Math.Round(timerTime, 2).ToString();
+            timerText.text = "Timer: " + Math.Round(timerTime, 2).ToString();
             yield return new WaitForSeconds(timerSpeed);
             timerTime += 0.01f;
         }

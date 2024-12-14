@@ -11,7 +11,8 @@ public class GameManager : MonoBehaviour
 {
     // public static GameManager Instance { get; private set; }
 
-    [SerializeField] private List<int> assignedIDs = new();
+    [SerializeField]
+    private List<int> assignedIDs = new();
     [SerializeField] private GameObject[] movePointsHeaven; // Move points for souls
     [SerializeField] private GameObject[] movePointsHell; // Move points for souls
     [SerializeField] private GameObject soulToHell;
@@ -19,6 +20,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject soulToUnknown;
     [SerializeField] private GameObject soulToAnywhere;
     [SerializeField] private GameObject overcrowdedGO;
+    [SerializeField] private bool gameOverTimerStarted;
+    [SerializeField] private GameObject gameOverTimerPanel;
     [SerializeField] private GameOverTimer gameOverTimer;
     [SerializeField] private int currentHeavenPosInt; // Position for next soul in heaven line
     [SerializeField] private int currentHellPosInt; // Position for next soul in hell line
@@ -26,6 +29,9 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int points; // Current points counter value
     [SerializeField] private GameObject gameOver;
     [SerializeField] private bool preventSpawn;
+
+    [Header("Interval given as a float")]
+
     [SerializeField] private float instantiateInterval = 2.5f;
     [SerializeField] private GameObject hellTarget; // Hell transform
     [SerializeField] private GameObject heavenTarget; // Heaven transform
@@ -52,6 +58,8 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        gameOverTimerPanel.SetActive(false);
+        gameOverTimerStarted = false;
         overcrowdedGO.SetActive(false);
         gameOver.SetActive(false);
         currentHeavenPosInt = 0;
@@ -142,19 +150,25 @@ public class GameManager : MonoBehaviour
     {
         bool overCrowded = currentHeavenPosInt == 4 && currentHellPosInt == 4;
         // UnityEngine.Debug.Log("OverCroded bool: " + overCrowded);
-        if (overCrowded)
+        if (overCrowded && !gameOverTimerStarted)
         {
+            gameOverTimerStarted = true;
             preventSpawn = true;
             overcrowdedGO.SetActive(true);
             // UnityEngine.Debug.Log("OVERCRODED: TRIGGER CHAOS");
 
+            gameOverTimerPanel.SetActive(true);
+
             // Use event to trigger timer
             gameOverTimer.StartTimer();
         }
-        else
+        else if (!overCrowded)
         {
+            gameOverTimerStarted = false;
             preventSpawn = false;
             overcrowdedGO.SetActive(false);
+
+            gameOverTimerPanel.SetActive(false);
 
             // Use event to stop timer
             gameOverTimer.StopTimer();
@@ -415,12 +429,14 @@ public class GameManager : MonoBehaviour
     private void DeductPointCounter(in int points)
     {
         this.points -= points;
+        UpdatePointsText();
+        UnityEngine.Debug.Log($"Current points {points}.");
     }
 
     // Update points text after point increment / decrement
     private void UpdatePointsText()
     {
-        pointsText.text = points.ToString();
+        pointsText.text = "Points: " + points.ToString();
     }
 
     private void OnDisable()

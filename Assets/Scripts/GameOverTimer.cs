@@ -21,7 +21,7 @@ public class GameOverTimer : MonoBehaviour
     void Start()
     {
         coroutine = TimeLeft();
-        timerText = this.gameObject.GetComponent<TMP_Text>();
+        timerText = this.gameObject.GetComponentInChildren<TMP_Text>();
         ResetTimer();
         timerSpeed = 0.01f;
         timerReachedZero = false;
