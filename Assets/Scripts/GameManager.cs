@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool gameOverTimerStarted;
     [SerializeField] private GameObject gameOverTimerPanel;
     [SerializeField] private GameOverTimer gameOverTimer;
+    [SerializeField] private GameObject restartPanel;
     [SerializeField] private int currentHeavenPosInt; // Position for next soul in heaven line
     [SerializeField] private int currentHellPosInt; // Position for next soul in hell line
     [SerializeField] private TMP_Text pointsText; // Current points text
@@ -58,6 +59,7 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        SetTimeScale(1);
         gameOverTimerPanel.SetActive(false);
         gameOverTimerStarted = false;
         overcrowdedGO.SetActive(false);
@@ -89,6 +91,7 @@ public class GameManager : MonoBehaviour
         Controls.PeaceAndQuiet += PeaceAndQuiet;
         GameOverTimer.GameOver += GameOver;
         ButtonEvent.onClick += OnClickManager;
+        Controls.Restart += Restart;
 
         StartCoroutine(SoulInstantiater());
     }
@@ -177,8 +180,28 @@ public class GameManager : MonoBehaviour
 
     private void GameOver(object sender, EventArgs e)
     {
-        Time.timeScale = 0;
+        // Time.timeScale = 0;
+        SetTimeScale(0);
+        StartCoroutine(GameOverProcess());
+    }
+
+    private IEnumerator GameOverProcess()
+    {
         gameOver.SetActive(true);
+        yield return new WaitForSecondsRealtime(2.0f);
+        gameOver.SetActive(false);
+        restartPanel.SetActive(true);
+    }
+
+    private void Restart(object sender, EventArgs e)
+    {
+        SetTimeScale(0);
+        restartPanel.SetActive(true);
+    }
+
+    private void SetTimeScale(int timeScale)
+    {
+        Time.timeScale = timeScale;
     }
 
     private void OnClickManager(object sender, GameObject buttonName)
@@ -446,5 +469,7 @@ public class GameManager : MonoBehaviour
         Controls.ShuffleLine -= ShuffleLine;
         Controls.PeaceAndQuiet -= PeaceAndQuiet;
         GameOverTimer.GameOver -= GameOver;
+        ButtonEvent.onClick -= OnClickManager;
+        Controls.Restart -= Restart;
     }
 }

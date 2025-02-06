@@ -8,6 +8,7 @@ public class Controls : MonoBehaviour
     public static event EventHandler<Line> SwitchLine;
     public static event EventHandler<Line> ShuffleLine;
     public static event EventHandler PeaceAndQuiet;
+    public static event EventHandler Restart;
 
     void Update()
     {
@@ -51,6 +52,9 @@ public class Controls : MonoBehaviour
                 break;
             case ButtonType.PeaceAndQuietButton:
                 PeaceAndQuiet?.Invoke(this, EventArgs.Empty);
+                break;
+            case ButtonType.Exit:
+                Restart?.Invoke(this, EventArgs.Empty);
                 break;
         }
     }

@@ -6,7 +6,8 @@ public enum ButtonType
     SwitchToHellLineButton,
     ShuffleHeavenLineButton,
     ShuffleHellLineButton,
-    PeaceAndQuietButton
+    PeaceAndQuietButton,
+    Exit
 }
 
 public enum SoulType

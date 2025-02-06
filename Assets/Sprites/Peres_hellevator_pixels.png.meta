@@ -139,12 +139,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_0
       rect:
         serializedVersion: 2
-        x: 288
-        y: 828
-        width: 6
-        height: 30
+        x: 425
+        y: 877
+        width: 327
+        height: 110
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -160,12 +160,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_1
       rect:
         serializedVersion: 2
-        x: 49
-        y: 359
-        width: 112
-        height: 269
+        x: 751
+        y: 1009
+        width: 5
+        height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_2
       rect:
         serializedVersion: 2
-        x: 201
-        y: 201
-        width: 633
-        height: 622
+        x: 757
+        y: 1003
+        width: 5
+        height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -202,12 +202,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_3
       rect:
         serializedVersion: 2
-        x: 828
-        y: 622
-        width: 6
-        height: 8
+        x: 56
+        y: 892
+        width: 266
+        height: 80
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -223,12 +223,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_4
       rect:
         serializedVersion: 2
-        x: 853
-        y: 362
-        width: 114
-        height: 266
+        x: 763
+        y: 997
+        width: 5
+        height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -244,12 +244,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_5
       rect:
         serializedVersion: 2
-        x: 21
-        y: 29
-        width: 81
-        height: 157
+        x: 769
+        y: 991
+        width: 5
+        height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -265,12 +265,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_6
       rect:
         serializedVersion: 2
-        x: 117
-        y: 29
-        width: 81
-        height: 157
+        x: 775
+        y: 985
+        width: 5
+        height: 5
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -286,12 +286,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_7
       rect:
         serializedVersion: 2
-        x: 209
-        y: 28
-        width: 81
-        height: 157
+        x: 750
+        y: 852
+        width: 30
+        height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -307,12 +307,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_8
       rect:
         serializedVersion: 2
-        x: 301
-        y: 28
-        width: 81
-        height: 157
+        x: 49
+        y: 359
+        width: 116
+        height: 269
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -328,12 +328,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_9
       rect:
         serializedVersion: 2
-        x: 618
-        y: 36
-        width: 4
-        height: 6
+        x: 184
+        y: 201
+        width: 651
+        height: 627
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -349,12 +349,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_10
       rect:
         serializedVersion: 2
-        x: 642
-        y: 28
-        width: 81
-        height: 157
+        x: 852
+        y: 359
+        width: 116
+        height: 269
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -370,12 +370,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_11
       rect:
         serializedVersion: 2
-        x: 734
-        y: 28
+        x: 21
+        y: 35
         width: 81
-        height: 157
+        height: 151
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -391,12 +391,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_12
       rect:
         serializedVersion: 2
-        x: 822
-        y: 28
-        width: 82
-        height: 157
+        x: 117
+        y: 35
+        width: 81
+        height: 151
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -412,12 +412,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_13
       rect:
         serializedVersion: 2
-        x: 915
-        y: 28
+        x: 213
+        y: 34
         width: 81
-        height: 157
+        height: 152
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -433,12 +433,12 @@ TextureImporter:
       name: Peres_hellevator_pixels_14
       rect:
         serializedVersion: 2
-        x: 0
-        y: 24
-        width: 6
-        height: 6
+        x: 309
+        y: 35
+        width: 81
+        height: 151
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -454,10 +454,10 @@ TextureImporter:
       name: Peres_hellevator_pixels_15
       rect:
         serializedVersion: 2
-        x: 7
-        y: 19
-        width: 5
-        height: 5
+        x: 830
+        y: 865
+        width: 160
+        height: 113
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -465,134 +465,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f2a533f0a50aea1439f54cfadfa6d7f2
-      internalID: 962630403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_16
-      rect:
-        serializedVersion: 2
-        x: 12
-        y: 12
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41bdd391a26c5364f87ddb24d8dd9280
-      internalID: -1220025080
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_17
-      rect:
-        serializedVersion: 2
-        x: 892
-        y: 0
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c286d9d8767a8fb43919141088556422
-      internalID: 44005268
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_18
-      rect:
-        serializedVersion: 2
-        x: 19
-        y: 7
-        width: 5
-        height: 5
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 3aa4b7a491e1af24b918bee50673b36a
-      internalID: 1560169689
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_19
-      rect:
-        serializedVersion: 2
-        x: 726
-        y: 0
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be24874e65b55a44dbe8bd1bfeea1e4d
-      internalID: -1204089065
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_20
-      rect:
-        serializedVersion: 2
-        x: 816
-        y: 0
-        width: 12
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fc79c8828e80b5c4898e62f633db40ce
-      internalID: -1053001160
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Peres_hellevator_pixels_21
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 0
-        width: 6
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b982a8b64790bc04eb8adf20bf4a4a15
-      internalID: -351755866
+      spriteID: 6d985a4875037b94b83a3387728411ff
+      internalID: -569324351
       vertices: []
       indices: 
       edges: []
@@ -615,14 +489,8 @@ TextureImporter:
       Peres_hellevator_pixels_12: -827440493
       Peres_hellevator_pixels_13: 1677900212
       Peres_hellevator_pixels_14: -1111998613
-      Peres_hellevator_pixels_15: 962630403
-      Peres_hellevator_pixels_16: -1220025080
-      Peres_hellevator_pixels_17: 44005268
-      Peres_hellevator_pixels_18: 1560169689
-      Peres_hellevator_pixels_19: -1204089065
+      Peres_hellevator_pixels_15: -569324351
       Peres_hellevator_pixels_2: -970883305
-      Peres_hellevator_pixels_20: -1053001160
-      Peres_hellevator_pixels_21: -351755866
       Peres_hellevator_pixels_3: -961016622
       Peres_hellevator_pixels_4: -1643945323
       Peres_hellevator_pixels_5: 950344452

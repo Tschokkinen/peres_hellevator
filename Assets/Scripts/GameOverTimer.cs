@@ -50,7 +50,7 @@ public class GameOverTimer : MonoBehaviour
     {
         while (!timerReachedZero)
         {
-            timerText.text = Math.Round(timerTime, 2).ToString();
+            timerText.text = Math.Round(timerTime, 0).ToString();
             yield return new WaitForSeconds(timerSpeed);
             timerTime -= 0.01f;
 
