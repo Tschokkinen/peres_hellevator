@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject gameOverTimerPanel;
     [SerializeField] private GameOverTimer gameOverTimer;
     [SerializeField] private GameObject restartPanel;
+    [SerializeField] private GameObject pauseMenuPanel;
     [SerializeField] private int currentHeavenPosInt; // Position for next soul in heaven line
     [SerializeField] private int currentHellPosInt; // Position for next soul in hell line
     [SerializeField] private TMP_Text pointsText; // Current points text
@@ -64,6 +65,7 @@ public class GameManager : MonoBehaviour
         gameOverTimerStarted = false;
         overcrowdedGO.SetActive(false);
         gameOver.SetActive(false);
+        pauseMenuPanel.SetActive(false);
         currentHeavenPosInt = 0;
         currentHellPosInt = 0;
         // Get move points for souls
@@ -91,7 +93,7 @@ public class GameManager : MonoBehaviour
         Controls.PeaceAndQuiet += PeaceAndQuiet;
         GameOverTimer.GameOver += GameOver;
         ButtonEvent.onClick += OnClickManager;
-        Controls.Restart += Restart;
+        Controls.Pause += Pause;
 
         StartCoroutine(SoulInstantiater());
     }
@@ -167,15 +169,17 @@ public class GameManager : MonoBehaviour
         }
         else if (!overCrowded)
         {
-            gameOverTimerStarted = false;
-            preventSpawn = false;
-            overcrowdedGO.SetActive(false);
-
-            gameOverTimerPanel.SetActive(false);
-
-            // Use event to stop timer
-            gameOverTimer.StopTimer();
+            RemoveOvercrowdingAlert();
         }
+    }
+
+    private void RemoveOvercrowdingAlert()
+    {
+        gameOverTimerStarted = false;
+        preventSpawn = false;
+        overcrowdedGO.SetActive(false);
+        gameOverTimerPanel.SetActive(false);
+        gameOverTimer.StopTimer();
     }
 
     private void GameOver(object sender, EventArgs e)
@@ -191,6 +195,12 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSecondsRealtime(2.0f);
         gameOver.SetActive(false);
         restartPanel.SetActive(true);
+    }
+
+    private void Pause(object sender, EventArgs e)
+    {
+        SetTimeScale(0);
+        pauseMenuPanel.SetActive(true);
     }
 
     private void Restart(object sender, EventArgs e)
@@ -210,6 +220,11 @@ public class GameManager : MonoBehaviour
         {
             Scene scene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(scene.name);
+        }
+        else if (buttonName.name == "ResumeButton")
+        {
+            pauseMenuPanel.SetActive(false);
+            SetTimeScale(1);
         }
     }
 
@@ -439,6 +454,7 @@ public class GameManager : MonoBehaviour
         }
 
         DeductPointCounter(allSoulsInScene.Length);
+        RemoveOvercrowdingAlert();
     }
 
     // Point counter
@@ -470,6 +486,6 @@ public class GameManager : MonoBehaviour
         Controls.PeaceAndQuiet -= PeaceAndQuiet;
         GameOverTimer.GameOver -= GameOver;
         ButtonEvent.onClick -= OnClickManager;
-        Controls.Restart -= Restart;
+        Controls.Pause -= Pause;
     }
 }

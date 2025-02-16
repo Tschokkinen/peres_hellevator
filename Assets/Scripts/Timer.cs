@@ -17,7 +17,7 @@ public class Timer : MonoBehaviour
     {
         timerText = this.gameObject.GetComponent<TMP_Text>();
         timerTime = 0.0f;
-        timerSpeed = 0.01f;
+        timerSpeed = 1.0f;
         stopTimer = false;
         StartCoroutine(TimeLeft());
     }
@@ -28,8 +28,8 @@ public class Timer : MonoBehaviour
         while (!stopTimer)
         {
             timerText.text = "Timer: " + Math.Round(timerTime, 2).ToString();
-            yield return new WaitForSeconds(timerSpeed);
-            timerTime += 0.01f;
+            yield return null;
+            timerTime += Time.deltaTime * timerSpeed;
         }
         timerText.text = "0";
         Debug.Log("Time reached zero!");

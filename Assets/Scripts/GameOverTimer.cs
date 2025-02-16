@@ -23,7 +23,7 @@ public class GameOverTimer : MonoBehaviour
         coroutine = TimeLeft();
         timerText = this.gameObject.GetComponentInChildren<TMP_Text>();
         ResetTimer();
-        timerSpeed = 0.01f;
+        timerSpeed = 1.0f;
         timerReachedZero = false;
     }
 
@@ -51,8 +51,8 @@ public class GameOverTimer : MonoBehaviour
         while (!timerReachedZero)
         {
             timerText.text = Math.Round(timerTime, 0).ToString();
-            yield return new WaitForSeconds(timerSpeed);
-            timerTime -= 0.01f;
+            yield return null;
+            timerTime -= Time.deltaTime * timerSpeed;
 
             if (timerTime <= 0.0f)
             {

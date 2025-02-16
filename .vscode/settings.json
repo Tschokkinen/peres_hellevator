@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Pere's Hellevator.sln"
+    "dotnet.defaultSolution": "peres_hellevator.sln"
 }
