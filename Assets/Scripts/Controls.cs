@@ -10,6 +10,11 @@ public class Controls : MonoBehaviour
     public static event EventHandler PeaceAndQuiet;
     public static event EventHandler Pause;
 
+    [SerializeField] private AudioSource buttonSend;
+    [SerializeField] private AudioSource buttonShuffle;
+    [SerializeField] private AudioSource buttonSwitch;
+    [SerializeField] private AudioSource buttonClearScreen;
+
     void Update()
     {
         if (Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
@@ -40,17 +45,21 @@ public class Controls : MonoBehaviour
         {
             case ButtonType.HeavenButton:
             case ButtonType.HellButton:
+                buttonSend.Play();
                 DeliverNextSoul(buttonType);
                 break;
             case ButtonType.SwitchToHeavenLineButton:
             case ButtonType.SwitchToHellLineButton:
+                buttonSwitch.Play();
                 RequestLineSwitch(buttonType);
                 break;
             case ButtonType.ShuffleHeavenLineButton:
             case ButtonType.ShuffleHellLineButton:
+                buttonShuffle.Play();
                 RequestLineShuffle(buttonType);
                 break;
             case ButtonType.PeaceAndQuietButton:
+                buttonClearScreen.Play();
                 PeaceAndQuiet?.Invoke(this, EventArgs.Empty);
                 break;
             case ButtonType.Exit:
