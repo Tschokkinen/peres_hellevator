@@ -40,14 +40,23 @@ public class Soul : MonoBehaviour
     {
         this.line = line;
         currentPos = gameManager.AssignPos(line) - 1;
-        transform.position = gameManager.SetPos(currentPos, line);
-        if (transform.position.x > 0.2)
+        if (currentPos == 99)
         {
-            gameObject.GetComponent<SpriteRenderer>().flipX = true;
+            Debug.Log("Destroying object that has no place in line.");
+            Destroy(this.gameObject);
         }
         else
         {
-            gameObject.GetComponent<SpriteRenderer>().flipX = false;
+            Debug.Log($"currentPos sent to SetPos: {currentPos}");
+            transform.position = gameManager.SetPos(currentPos, line);
+            if (transform.position.x > 0.2)
+            {
+                gameObject.GetComponent<SpriteRenderer>().flipX = true;
+            }
+            else
+            {
+                gameObject.GetComponent<SpriteRenderer>().flipX = false;
+            }
         }
     }
 

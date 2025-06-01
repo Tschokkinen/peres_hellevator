@@ -31,10 +31,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int points; // Current points counter value
     [SerializeField] private GameObject gameOver;
     [SerializeField] private bool preventSpawn;
+    [SerializeField] private int overCrowdingRemovePoints;
+    [SerializeField] private bool overCrowdingBool;
 
     [Header("Interval given as a float")]
 
-    [SerializeField] private float instantiateInterval = 2.5f;
+    [SerializeField] private float instantiateInterval;
     [SerializeField] private GameObject hellTarget; // Hell transform
     [SerializeField] private GameObject heavenTarget; // Heaven transform
     [SerializeField] private bool lineSwitchSpawnLock;
@@ -157,6 +159,7 @@ public class GameManager : MonoBehaviour
         // UnityEngine.Debug.Log("OverCroded bool: " + overCrowded);
         if (overCrowded && !gameOverTimerStarted)
         {
+            overCrowdingBool = true;
             gameOverTimerStarted = true;
             preventSpawn = true;
             overcrowdedGO.SetActive(true);
@@ -169,12 +172,28 @@ public class GameManager : MonoBehaviour
         }
         else if (!overCrowded)
         {
-            RemoveOvercrowdingAlert();
+            RemoveSpawnStop();
+            if (overCrowdingRemovePoints > 4)
+            {
+                RemoveOvercrowdingAlert();
+            }
         }
+
+        // if (overCrowdingRemovePoints > 4)
+        // {
+        //     RemoveOvercrowdingAlert();
+        // }
+    }
+
+    private void RemoveSpawnStop()
+    {
+        preventSpawn = false;
     }
 
     private void RemoveOvercrowdingAlert()
     {
+        overCrowdingBool = false;
+        overCrowdingRemovePoints = 0;
         gameOverTimerStarted = false;
         preventSpawn = false;
         overcrowdedGO.SetActive(false);
@@ -231,6 +250,7 @@ public class GameManager : MonoBehaviour
     // Give an instantiated soul a point in line.
     public Vector3 SetPos(in int assignedPos, in Line line)
     {
+        Debug.Log($"SetPos: {assignedPos}");
         if (line == Line.HeavenLine)
         {
             return movePointsHeaven[assignedPos].transform.position;
@@ -244,15 +264,20 @@ public class GameManager : MonoBehaviour
     // Assign next free position to a new soul
     public int AssignPos(in Line line)
     {
-        if (line == Line.HeavenLine) // If soul is in heaven line.
+        if (line == Line.HeavenLine && currentHeavenPosInt < 4) // If soul is in heaven line.
         {
             currentHeavenPosInt++;
             return currentHeavenPosInt;
         }
-        else // Soul is in hell line.
+        else if (line == Line.HellLine && currentHellPosInt < 4) // Soul is in hell line.
         {
             currentHellPosInt++;
             return currentHellPosInt;
+        }
+        else
+        {
+            Debug.Log("Lines are full. Returning place 100.");
+            return 100;
         }
     }
 
@@ -461,8 +486,17 @@ public class GameManager : MonoBehaviour
     public void PointCounter(in int point)
     {
         points += point;
+        if (overCrowdingBool && (point == 1)) overCrowdingRemovePoints++;
         UpdatePointsText();
         UnityEngine.Debug.Log($"Current points {points}.");
+        if (points > 20)
+        {
+            instantiateInterval = 0.4f;
+        }
+        else if (points < 20)
+        {
+            instantiateInterval = 0.8f;
+        }
     }
 
     private void DeductPointCounter(in int points)

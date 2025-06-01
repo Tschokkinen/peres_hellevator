@@ -108,6 +108,10 @@ MonoBehaviour:
   soulType: 0
   alreadyDelivered: 0
   line: 0
+  soulEffects:
+  - {fileID: -3244966858109238904}
+  - {fileID: -3244966858109238904}
+  - {fileID: 0}
 --- !u!135 &5872341980964817491
 SphereCollider:
   m_ObjectHideFlags: 0

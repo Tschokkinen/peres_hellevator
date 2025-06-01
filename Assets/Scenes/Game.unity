@@ -4133,8 +4133,10 @@ MonoBehaviour:
     line you can move it to the other line by pressing the arrow button on the corresponding
     panel.\n\nIf you need to shuffle the order of the line, click the top most button.\n\nIf
     the lines get full, an Overcrowded timer will start. If the timer runs its course,
-    the game will end.\n\nIf you're in a panick, hit Peace & Quiet to clear the screen.
-    This will result in as many minus points as there are souls on the screen."
+    the game will end. To get rid of overcrowding, you must deliver five (5) souls
+    to correct destinations.\n\nIf you're in a panick, hit Peace & Quiet to clear
+    the screen. This will result in as many minus points as there are souls on the
+    screen."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4533,6 +4535,8 @@ MonoBehaviour:
   points: 0
   gameOver: {fileID: 51940853}
   preventSpawn: 0
+  overCrowdingRemovePoints: 0
+  overCrowdingBool: 0
   instantiateInterval: 0.8
   hellTarget: {fileID: 384788684}
   heavenTarget: {fileID: 1871532226}
