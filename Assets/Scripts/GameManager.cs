@@ -489,14 +489,18 @@ public class GameManager : MonoBehaviour
         if (overCrowdingBool && (point == 1)) overCrowdingRemovePoints++;
         UpdatePointsText();
         UnityEngine.Debug.Log($"Current points {points}.");
-        if (points > 20)
-        {
-            instantiateInterval = 0.4f;
-        }
-        else if (points < 20)
+        if (points < 20)
         {
             instantiateInterval = 0.8f;
         }
+        else if (points > 20)
+        {
+            instantiateInterval = 0.4f;
+        }
+        // else if (points > 50)
+        // {
+        //     instantiateInterval = 0.2f;
+        // }
     }
 
     private void DeductPointCounter(in int points)
